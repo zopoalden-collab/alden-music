@@ -1,0 +1,20 @@
+[
+  {
+    "id": "nube_1",
+    "title": "Circus",
+    "artist": "Artista",
+    "album": "Nube Alden",
+    "duration": 180,
+    "genre": "Pop",
+    "url": "https://raw.githubusercontent.com/zopoalden-collab/alden-music/main/circus(MP3_160K).mp3"
+  },
+  {
+    "id": "nube_2",
+    "title": "Haunted",
+    "artist": "Artista",
+    "album": "Nube Alden",
+    "duration": 180,
+    "genre": "Pop",
+    "url": "https://raw.githubusercontent.com/zopoalden-collab/alden-music/main/Haunted(MP3_160K).mp3"
+  }
+]
