@@ -1,0 +1,40 @@
+name: Generar Letras
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  buscar_letras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Descargar alden-music
+        uses: actions/checkout@v4
+        with:
+          path: alden-music
+
+      - name: Descargar alden-music2
+        run: git clone --depth 1 https://github.com/zopoalden-collab/alden-music2.git alden-music2
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar librerías
+        run: pip install requests mutagen
+
+      - name: Buscar letras en los 2 repos
+        run: python alden-music/generar_letras.py
+
+      - name: Guardar lyrics.json en alden-music
+        working-directory: alden-music
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lyrics.json faltantes.json
+          git diff --cached --quiet || git commit -m "Actualizar letras automáticamente"
+          git push
